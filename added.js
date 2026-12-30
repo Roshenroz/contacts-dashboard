@@ -1,21 +1,23 @@
 /* Contacts that the team adds here: one shared JSON file, apart from Odoo's. A save = read the newest file, change one contact in it, write only if the file is
    still that version, otherwise read again (as the tasks of projects-dashboard). In the draft: this browser only. Tested in tests/added.test.js */
 (function(root){
-const FIELDS=['kind','name','role','org','tel','mail','addr','city','pr'],KINDS=['cust','contr','pro','supp','lead'];   // no employees: they come from Odoo only (D-003)
+const FIELDS=['kind','name','role','org','tel','mail','addr','city','pr'],KINDS=['cust','contr','pro','supp','lead'],STAFF=['emp','ex'];   // a new contact is not an employee: they come from Odoo. An existing card can be marked as one, or as a former one (D-014)
 const K=t=>String(t||'').replace(/\D/g,'').replace(/^(972|0)/,''),nm=s=>String(s||'').toLowerCase().replace(/[^\p{L}\d]/gu,'');
 const phone=t=>{const k=K(t);return /^[57]\d{8}$/.test(k)?`0${k.slice(0,2)}-${k.slice(2)}`:/^[23489]\d{7}$/.test(k)?`0${k[0]}-${k.slice(1)}`:String(t||'').trim()};
 /* the form -> a contact, or an error that says what to fix. old: the card that is edited; what was not touched in it stays as it is and is not checked again */
 const shown=(x,f)=>f==='pr'?(x.pr||[]).join(', '):x[f]||'';
 function clean(o,old){const x={},kept=f=>!!old&&(o[f]===undefined||o[f]===shown(old,f));for(const f of FIELDS)x[f]=kept(f)?old[f]:String(o[f]||'').replace(/\s+/g,' ').trim().slice(0,150);
-  if(!x.name)throw new Error('חסר שם');if(!kept('kind')&&!KINDS.includes(x.kind))throw new Error('צריך לבחור סוג');if(!old&&!x.tel&&!x.mail)throw new Error('צריך טלפון או מייל');
+  if(!x.name)throw new Error('חסר שם');if(!kept('kind')&&!(KINDS.includes(x.kind)||old&&STAFF.includes(x.kind)))throw new Error('צריך לבחור סוג');if(!old&&!x.tel&&!x.mail)throw new Error('צריך טלפון או מייל');
   if(!kept('tel')&&x.tel){if(!/^\*?\d{4,15}$/.test(x.tel.replace(/[\s\-+()]/g,'')))throw new Error('מספר הטלפון לא תקין');x.tel=phone(x.tel)}
   if(!kept('mail')&&x.mail){if(!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(x.mail))throw new Error('כתובת המייל לא תקינה');x.mail=x.mail.toLowerCase()}
   if(!kept('pr')){x.pr=x.pr.split(/[\s,]+/).filter(Boolean);if(x.pr.some(n=>!/^[1-9]\d{4}$/.test(n)))throw new Error('מספר פרויקט הוא 5 ספרות')}
+  if(old?.raw&&STAFF.includes(old.kind))for(const f of ['addr','city'])if(kept(f))x[f]=old.raw[f];   // it was only hidden
+  if(old?.added&&STAFF.includes(x.kind))x.addr=x.city='';
   return x}
 /* a correction of an Odoo contact: only the fields that differ, each with what Odoo had. It holds until someone changes that field in Odoo; then Odoo is right (D-013) */
-const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),EMP=['name','role','org','tel','mail'];   // an employee's card never gets an address (D-003)
+const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),EMP=['kind','name','role','org','tel','mail'];   // an employee's card, also a former one's, never shows an address (D-003)
 const diff=(raw,c)=>Object.fromEntries(FIELDS.filter(f=>(raw.kind!=='emp'||EMP.includes(f))&&!eq(raw[f],c[f])).map(f=>[f,{o:raw[f],v:c[f]}]));
-const fix=(x,e)=>{if(!e)return x;const on=Object.entries(e.f).filter(([f,p])=>(x.kind!=='emp'||EMP.includes(f))&&eq(x[f],p.o));return on.length?{...x,...Object.fromEntries(on.map(([f,p])=>[f,p.v])),raw:x,fixAt:e.upAt,fixBy:e.upBy}:x};
+const fix=(x,e)=>{if(!e)return x;const on=Object.entries(e.f).filter(([f,p])=>(x.kind!=='emp'||EMP.includes(f))&&eq(x[f],p.o)),y={...x,...Object.fromEntries(on.map(([f,p])=>[f,p.v]))};if(STAFF.includes(y.kind))y.addr=y.city='';return on.length?{...y,raw:x,fixAt:e.upAt,fixBy:e.upBy}:x};
 /* who is already in the book with this phone, mail or name */
 const same=(L,x,id)=>L.find(y=>y.id!==id&&(x.tel&&K(y.tel)===K(x.tel)||x.mail&&y.mail===x.mail||x.name&&nm(y.name)===nm(x.name)));
 /* when someone puts the contact in Odoo too, Odoo's card is the one that stays */
@@ -47,5 +49,5 @@ function graph(C,token){const url=`https://graph.microsoft.com/v1.0/drives/${C.d
   const call=async(u,o={})=>{const r=await fetch(u,{...o,cache:'no-store',headers:{Authorization:'Bearer '+await token(),...o.headers}});if(!r.ok&&![409,412,423].includes(r.status))throw new Error([403,404].includes(r.status)?'אין לך הרשאה לאנשי הקשר החדשים. אפשר לפנות למשרד.':'שגיאה מול Microsoft ('+r.status+')');return r};
   return {async read(){const tag=(await (await call(url+'?$select=eTag')).json()).eTag;return {doc:check(await (await call(url+'/content')).json()),tag}},
     async write(d,tag){return (await call(url+'/content',{method:'PUT',headers:{'If-Match':tag,'Content-Type':'application/json'},body:JSON.stringify(d,null,1)})).ok}}}
-const E={clean,shown,diff,graph,same,merge,apply,save,local,phone};if(typeof module!=='undefined')module.exports=E;else root.AD=E;
+const E={STAFF,clean,shown,diff,graph,same,merge,apply,save,local,phone};if(typeof module!=='undefined')module.exports=E;else root.AD=E;
 })(globalThis);

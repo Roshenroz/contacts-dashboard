@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אנשי קשר, רושנרוז</title><meta name="theme-color" content="#262E40">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="אנשי קשר"><link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--ink:#262E40;--blue:#5C6B89;--red:#9C4E3F;--bg:#F0F1F4;--sand:#F1ECE5;--steel:#7086A8;--green:#2F7A4E;--go:#2FA36B;--line:rgba(92,107,137,.28);--edge:rgba(92,107,137,.55)}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Ezer Alchemist",Assistant,"Segoe UI",Arial,sans-serif}
+.in{max-width:1240px;margin:auto;padding:0 20px}header{background:var(--ink);color:#FFFFFF;border-bottom:4px solid var(--red);position:sticky;top:0;z-index:5}
+header .in{display:flex;align-items:center;gap:8px 14px;padding-block:14px;flex-wrap:wrap}h1{font-size:22px;margin:0}header small{color:var(--sand)}#who{margin-inline-start:auto}
+.tohome,header button{display:inline-flex;align-items:center;gap:6px;color:#F1ECE5;text-decoration:none;background:none;border:1px solid rgba(241,236,229,.45);border-radius:8px;padding:5px 11px;font:inherit;font-size:15px;white-space:nowrap;cursor:pointer}
+.tohome svg,header button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.tohome:hover,header button:hover{background:var(--blue)}
+:focus-visible{outline:3px solid var(--steel);outline-offset:2px}button{font:inherit;color:inherit;cursor:pointer}
+main.in{padding-block:20px 60px}.note{background:var(--sand);border-inline-start:5px solid var(--red);border-radius:8px;padding:11px 16px;margin:0 0 16px}
+.sub{color:var(--blue);font-size:14px;margin:10px 0}.gate{text-align:center;padding:60px 0}bdi{unicode-bidi:isolate}
+.btn{background:var(--red);color:#FFFFFF;border:0;border-radius:8px;padding:9px 22px}
+select,input{font:inherit;color:var(--ink);background:#FFFFFF;border:1px solid var(--edge);border-radius:8px;padding:6px 10px;min-height:40px;max-width:100%}
+.big{display:block;width:100%;font-size:18px;min-height:52px;padding:10px 18px;border-radius:12px}
+.all{background:#FFFFFF;border:1px solid var(--line);border-radius:10px;margin-top:16px;overflow:hidden;list-style:none;padding:0}
+.all button{display:flex;align-items:baseline;gap:12px;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:13px 20px;text-align:start;min-height:52px}.all li:first-child button{border-top:0}.all button:hover{background:var(--bg)}
+.all span{font-weight:700;font-size:17px}.all small{color:var(--blue);font-size:14px}.all b{margin-inline-start:auto;font-size:22px}
+.flt{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end}.flt label{display:grid;font-size:13px;color:var(--blue)}.flt .s{flex:1 1 240px}.flt select{max-width:210px}#more{display:none}
+.lnk{background:none;border:0;padding:4px 0;text-decoration:underline;color:var(--blue)}
+.abc{display:flex;flex-wrap:wrap;gap:2px;margin:12px 0 0}.abc button{background:none;border:0;border-radius:6px;min-width:32px;min-height:34px;padding:2px 7px;color:var(--blue)}.abc button:hover{background:#E1E5ED}.abc [aria-pressed=true]{background:var(--ink);color:#FFFFFF}.abc button:disabled{opacity:.35;cursor:default;background:none}
+.cds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.cd{background:#FFFFFF;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-wrap:anywhere;font-size:15px}.cd .top{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px}.cd .top>div{min-width:0}
+.av{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover;background:var(--sand);color:var(--blue);display:grid;place-items:center;font-size:19px;font-weight:700}
+.cd h2{font-size:17px;line-height:1.3;margin:0}.cd .r{color:var(--blue);font-size:14px}.tag{display:inline-block;font-size:13px;border-radius:5px;padding:1px 8px;background:var(--sand);white-space:nowrap}.tag.emp{background:var(--ink);color:#FFFFFF}
+.cl{display:flex;align-items:center;flex-wrap:wrap;min-height:32px}.cl a{color:var(--ink)}.mis{color:var(--blue);opacity:.85;font-size:14px}.nos{display:inline-flex;flex-wrap:wrap;gap:2px 12px;font-weight:700}#export2{display:none!important}
+.cpy{background:none;border:0;border-radius:6px;padding:6px;margin-inline-start:4px;line-height:0;color:var(--blue);display:inline-block}a.cpy{color:var(--blue)}.cpy:hover{background:var(--sand)}.cpy.ok{color:#FFFFFF;background:var(--steel)}.cpy svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#back[hidden]{display:none}#msg{position:fixed;bottom:18px;inset-inline-start:50%;transform:translateX(50%);background:var(--ink);color:#FFFFFF;border-radius:8px;padding:10px 18px;z-index:9;max-width:90vw}#msg.bad{background:var(--red)}
+.mine{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;font-size:13px;color:var(--blue);border-top:1px solid var(--line);margin-top:8px;padding-top:4px}.wait{color:var(--red)}.wt h2{font-size:19px;margin:24px 0 12px}.wt .cd h2{font-size:17px;margin:0}.mine .lnk{font-size:13px;min-height:32px}
+#ed{border:0;border-radius:12px;padding:20px 22px;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:var(--ink)}#ed::backdrop{background:rgba(38,46,64,.5)}#ed h2{margin:0 0 12px;font-size:20px}
+.frm{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.frm label{display:grid;font-size:13px;color:var(--blue);min-width:0}.frm input,.frm select{width:100%}.frm .w{grid-column:1/-1}#edm{color:var(--red);margin:10px 0 0;min-height:24px}.act{display:flex;gap:16px;align-items:center;margin-top:10px}
+@media(max-width:480px){.frm{grid-template-columns:1fr}}
+.next{text-align:center;margin-top:18px}
+@media(max-width:800px){.cpy{padding:9px}#more{display:inline-block}.flt.shut .x{display:none}.flt label{flex:1 1 130px}.flt .s{flex-basis:100%}.flt select{max-width:none;width:100%}.abc{flex-wrap:nowrap;overflow-x:auto}.abc button{min-width:36px;min-height:40px;flex:none}}
+@media print{header{position:static}.flt,.abc,.cpy,.next{display:none}.cd{break-inside:avoid}}
+/* HEAD START. The top row is the same in every dashboard (יעל 29/12/2026): the main screen and the name, the sections (the first is always "בית"), refresh and export as
+   icons. Under it a light row: back, and the actions of the screen. At the bottom: who is signed in and the update time. This block is copied as is; change it in all. */
+header .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding-block:14px}header h1{font-size:22px;margin:0}
+header .hn{display:flex;flex-wrap:wrap;gap:6px;width:auto;margin:0;margin-inline-start:auto}header .hi{display:flex;gap:2px}
+header .hn button,header .hi button{display:inline-flex;align-items:center;justify-content:center;flex:none;flex-direction:row;gap:7px;min-height:0;font:inherit;font-size:15px;color:#FFFFFF;background:none;border:1px solid #7086A8;border-radius:8px;padding:6px 12px;white-space:nowrap;cursor:pointer}
+header .hi button{border-color:transparent;padding:6px 8px}header .hn button:hover:not(:disabled):not([aria-current]),header .hi button:hover:not(:disabled){background:#5C6B89}header .hn button:disabled,header .hi button:disabled{opacity:.45;cursor:default}
+header .hn button[aria-current]{background:#FFFFFF;color:#262E40;border-color:#FFFFFF;font-weight:700}header .hn [hidden],header .hi [hidden]{display:none}
+header .hn svg{width:18px;height:18px}header .hi svg{width:20px;height:20px}header .hn svg,header .hi svg,#sub svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#net{color:#F1ECE5}#net:empty{display:none}
+#sub{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding-top:10px;min-height:32px}#sub[hidden]{display:none}#sub+main.in{padding-top:10px}#sub[hidden]+main.in{padding-top:20px}#sub .end{display:flex;gap:8px;margin-inline-start:auto}
+#sub .q{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;color:#262E40;background:none;border:0;border-radius:6px;padding:4px 6px;min-height:30px;cursor:pointer}#sub .q:hover{background:#E1E5ED}#sub .q:disabled,#sub .q[hidden]{display:none}#sub svg{width:16px;height:16px}
+#ft{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:4px 14px;padding-bottom:24px;font-size:13px;color:#5C6B89}#ft button{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+@media(max-width:800px){header .in{padding-block:10px;gap:8px 10px}header h1{font-size:18px}.tohome{font-size:13px!important;padding:5px 8px!important}header .hn{order:9;width:100%}header .hn button{flex:1 1 auto;font-size:14px;padding:6px 8px;min-height:38px}header .hn svg{display:none}header .hi{margin-inline-start:auto}header .hi button{min-width:40px;min-height:40px}}
+@media print{#sub,#ft{display:none}}
+/* HEAD END */
+</style></head><body>
+<header><div class="in"><a class="tohome" href="https://roshenroz.github.io/" title="חזרה למסך הראשי של כל הדשבורדים"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>כל הדשבורדים</a><h1>אנשי קשר</h1><nav class="hn" id="tabs" aria-label="ניווט"></nav><div class="hi"><button id="refresh" class="ico" title="קריאת הנתונים מחדש" aria-label="רענון"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg></button><button id="export" class="ico" title="ייצוא לאקסל או ל-PDF" aria-label="ייצוא" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></svg></button></div></div></header><div class="in" id="sub" hidden><button id="back" class="q" title="חזרה למסך הקודם"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>חזרה</button><div class="end"><button id="add" class="q" title="הוספת איש קשר חדש"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>איש קשר חדש</button><button id="export2" class="q" title="ייצוא לאקסל או ל-PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></svg><span id="xl">ייצוא</span></button></div></div>
+<div id="msg" role="status" aria-live="polite" hidden></div>
+<dialog id="ed" aria-labelledby="edh"></dialog>
+<main class="in" id="app"></main>
+<footer class="in" id="ft"><span id="who"></span><span id="asof"></span></footer>
+<script src="config.js?v=20261230-145516"></script><script src="vendor/msal-browser.min.js"></script><script src="lists.js?v=20261230-145516"></script><script src="added.js?v=20261230-145516"></script><script src="export.js?v=20261230-145516"></script><script src="app.js?v=20261230-145516"></script>
+</body></html>

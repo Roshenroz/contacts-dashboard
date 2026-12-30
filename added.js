@@ -12,9 +12,18 @@ function clean(o){const x={};for(const f of FIELDS)x[f]=String(o[f]||'').replace
 /* who is already in the book with this phone, mail or name */
 const same=(L,x,id)=>L.find(y=>y.id!==id&&(x.tel&&K(y.tel)===K(x.tel)||x.mail&&y.mail===x.mail||nm(y.name)===nm(x.name)));
 /* when someone puts the contact in Odoo too, Odoo's card is the one that stays */
-const merge=(odoo,mine)=>{const h=new Set(odoo.map(x=>nm(x.name)+'|'+K(x.tel)));return [...odoo,...mine.filter(x=>!h.has(nm(x.name)+'|'+K(x.tel))).map(x=>({...x,added:true}))]};
+const merge=(all,mine,hidden=[],asks={})=>{const off=new Set(hidden.map(h=>h.id)),odoo=all.filter(x=>!off.has(x.id)).map(x=>asks[x.id]?{...x,ask:asks[x.id]}:x);const h=new Set(odoo.map(x=>nm(x.name)+'|'+K(x.tel)));return [...odoo,...mine.filter(x=>!h.has(nm(x.name)+'|'+K(x.tel))).map(x=>({...x,added:true}))]};
+/* Odoo's contacts are not touched: a deleted one is only written in `hidden`, and a request to delete one in `asks`. op: {hide, name, kind} | {askHide} | {keepOdoo} | {back}: an id each */
+const NO='רק מנהלים יכולים למחוק איש קשר';
+function odooOp(doc,op,who,at,boss){const asks={...(doc.asks||{})},hidden=doc.hidden||[];
+  if(op.askHide){if(!asks[op.askHide])asks[op.askHide]={by:who,at};return {...doc,asks}}
+  if(!boss)throw new Error(NO);
+  if(op.keepOdoo){delete asks[op.keepOdoo];return {...doc,asks}}
+  if(op.hide){delete asks[op.hide];return {...doc,asks,hidden:hidden.some(h=>h.id===op.hide)?hidden:[...hidden,{id:op.hide,name:op.name,kind:op.kind,delBy:who,delAt:at}]}}
+  if(hidden.some(h=>h.id===op.back))return {...doc,hidden:hidden.filter(h=>h.id!==op.back)};
+  const g=(doc.gone||[]).find(p=>p.id===op.back);if(!g)return doc;const {delBy,delAt,ask,...p}=g;return {...doc,people:[...doc.people,p],gone:doc.gone.filter(x=>x!==g)}}
 /* op: {add} | {id, set, was} | {id, ask:true} asks a manager to delete | {id, ask:false} the manager keeps it | {id, del:true} a manager only */
-function apply(doc,op,who,at,boss){if(op.del&&!boss)throw new Error('רק מנהלים יכולים למחוק איש קשר');doc=structuredClone(doc);
+function apply(doc,op,who,at,boss){if(op.del&&!boss)throw new Error(NO);doc=structuredClone(doc);if(op.hide||op.askHide||op.keepOdoo||op.back)return odooOp(doc,op,who,at,boss);
   if(op.add){if(!doc.people.some(p=>p.id===op.add.id))doc.people.push({...op.add,by:who,at});return doc}
   const i=doc.people.findIndex(p=>p.id===op.id);if(i<0){if(op.del)return doc;throw new Error('איש הקשר הזה כבר נמחק')}
   if(op.del){doc.gone=[...(doc.gone||[]),{...doc.people[i],delBy:who,delAt:at}].slice(-200);doc.people.splice(i,1);return doc}
